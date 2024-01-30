@@ -104,7 +104,7 @@ Connect in-game coins with Monetizr SDK by calling MonetizrManager.SetGameCoinAs
     (int reward) =>
     {
          //should be defined by developer
-	GameController.I.AddCoinsTotal(reward);
+	  GameController.I.AddCoinsTotal(reward);
     });
 
 ## Main menu banner visibility
