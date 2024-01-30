@@ -3,6 +3,7 @@
 The campaigns is using Mixpanel to track the events that the SDKs are creating against the API servers.
 
 After integration Monetizr provides a dashboard with the analytics where you can track the performance of the application and brand campaigns.
+![7d8d7f4-example_dashboard](https://github.com/themonetizr/The-Monetizr-Campaigns-Unity-SDK/assets/9446856/6353b2e6-2c8b-4e46-b980-60ffec030895)
 
 
 ## User sessions
