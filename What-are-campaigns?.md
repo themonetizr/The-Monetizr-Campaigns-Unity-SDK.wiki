@@ -13,7 +13,7 @@ Every campaign includes:
 
 ## Brand assets
 
-Below are the default assets used in campaigns. You don't need to worry about assets usage inside your game engine if you are using [out-of-the-box integration](https://docs.themonetizr.com/docs/get-started). All you need is to follow [SDK integration](https://docs.themonetizr.com/docs/unity-campaigns-sdk-integration) tutorial and connect the rewards to your game.
+Below are the default assets used in campaigns. You don't need to worry about assets usage inside your game engine if you are using out-of-the-box integration. All you need is to follow SDK integration tutorial and connect the rewards to your game.
 
 ![fe70bbf-MTZ_ASSETS](https://github.com/themonetizr/The-Monetizr-Campaigns-Unity-SDK/assets/9446856/7d458a86-fcd4-4551-9ffe-626624584630)
 
