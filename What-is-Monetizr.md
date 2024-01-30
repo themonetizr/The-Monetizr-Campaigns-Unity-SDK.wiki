@@ -4,17 +4,17 @@ Monetizr is an in-game rewards platform that enables game developers to earn the
 
 ## Easy & up-to-date SDK
 
-All you need is to submit your app and download our SDK. With [two type of integration options] \(<https://docs.themonetizr.com/docs/get-started>) you can find the best possible monetization solution for your app. Check out our [latest video](https://www.youtube.com/watch?v=fD_VqaVGXFQ) on how easy it is to include Monetizr SDK into your Unity project.
+All you need is to submit your app and download our SDK. Check out our [latest video](https://www.youtube.com/watch?v=fD_VqaVGXFQ) on how easy it is to include Monetizr SDK into your Unity project.
 
 ## Brands integration into the gameplay
 
 Monetizr platform performs brand and game publisher matchmaking. Innovative brands use Monetizr's services to create meaningful, engagement-driven campaigns to become a native part of games. It's a new medium to drive purchases, foot traffic, or subscriptions.
 
-Players complete branded missions and can be rewarded with the in-game rewards and giveaways available in [campaigns] \(<https://docs.themonetizr.com/docs/what-are-campaigns>). Check out the [integration options](https://docs.themonetizr.com/docs/get-started).
+Players complete branded missions and can be rewarded with the in-game rewards and giveaways available in campaigns (<https://github.com/themonetizr/The-Monetizr-Campaigns-Unity-SDK/wiki/What-is-Monetizr>).
 
 ## Ready-to-use components
 
-Monetizer make monetization easy for developers. Our SDK includes default templates of each of the  [components](https://docs.themonetizr.com/docs/components). All you need is to connect Monetizr ad placements into your UNITY project!
+Monetizer make monetization easy for developers. Our SDK includes default templates of each of the  components. All you need is to connect Monetizr ad placements into your UNITY project!
 
 ## Not another ad network
 
