@@ -1,134 +1,129 @@
-# SDK Integration
-
-Here you can find short video instruction (https://www.youtube.com/watch?v=fD_VqaVGXFQ).
-
-## Installation
-**Important note:** Please remove any versions of Mixpanel previously installed via Package Manager. The Mixpanel is now added directly into the SDK.
-
-Get your Monetizr SDK at (https://github.com/themonetizr/The-Monetizr-Campaigns-Unity-SDK) and copy /Assets/MonetizrCampaigns/ folder into your Assets. Also another option is to create symlink to /Assets/MonetizrCampaigns/ SDK to your assets folder. For example, on Mac using ln command in the console:
-
-    ln -s [full path to Campaigns SDK]/The-Monetizr-Campaigns-Unity-SDK/Assets/MonetizrCampaigns
-    [full path to your project]/Assets/MonetizrCampaigns
+# SDK Integration Guide
 
 
-Or using mklink command on Windows:
-
-    mklink /D [full path to your project]\Assets\MonetizrCampaigns [full path to Campaigns SDK]\The-Monetizr-Campaigns-Unity-SDK\Assets\MonetizrCampaigns
-
-You can find sample scene here:
-
-**The-Monetizr-Campaigns-Unity-SDK/Assets/Sample/Scenes**
-
-## Migrating from SDK 0.0.20 to 1.0.0
-While there aren't any significant changes in the integration process, there are still a few adjustments to review:
-
-* Firstly, it is crucial to pass the ad id and limit advertising value to MonetizrManager. This can be done by invoking on **MonetizrManager.SetAdvertisingIds**. Guidance on how to fetch these values for iOS/Android is available in our sample script here: https://github.com/themonetizr/The-Monetizr-Campaigns-Unity-SDK/blob/e8f2f22580bd35ad00318edb462c055d948efe60/Assets/Sample/Scripts/SponsoredMissionsManager.cs
-* If you wish for Monetizr campaigns to offer multiple rewards (such as gems or other valuable items), this can be added by calling MonetizrManager.SetGameCoinAsset. Use the first parameter as RewardType.Reward2, 3, etc.
-* Remove any versions of Mixpanel previously installed via Package Manager. The Mixpanel is now added directly into the SDK.
+## Before Installation
 
 
-## Using custom gradle templates on Android
+* This SDK uses embedded Mixpanel and UniWebView assets. If your project or any other third-party plugin also uses these assets, you may run into integration issues which we currently do not support.
+* For Unity 2020 onwards: we're using _System.IO.Compression.FileSystem_ in our SDK, but by default it isn't included. Before you start, please create a “_csc.rsp_” file in the root of the Assets folder containing this line of code:
 
-![582f038-image](https://github.com/themonetizr/The-Monetizr-Campaigns-Unity-SDK/assets/9446856/19e4e4e5-98a2-49f9-91ac-9b07e8ebc531)
+```
+-r:System.IO.Compression.FileSystem.dll
+```
 
-
-If you are utilizing the Custom Main Gradle Template on Unity and encounter a java.lang.NoClassDefFoundError exception when attempting to start a video or access the terms and conditions page from our reward center, please ensure that the following lines are included within the dependencies object:
-
-    implementation(name: 'omsdk-android-1.4.0-release', ext:'aar')
-    implementation(name: 'UniWebView', ext:'aar')
-
-## Important note for Unity 2020.
-We're using System.IO.Compression.FileSystem in our SDK, but by default it doesn't included. So before you start, please create csc.rsp file in the root of the Assets folder with this line:
-
-    -r:System.IO.Compression.FileSystem.dll
-
-## SDK Initialization
-**MonetizrManager.Initialize** method must be called before using MonetizrManager. It starts preloading assets in the background and call onRequestComplete when it will be completed. soundSwitch method should be assigned to turn off in game sounds during the ads. Also you should define ONLY one mission with the reward.
+***
 
 
-    List<MissionDescription> missions = new List<MissionDescription>()
-    {
-    	new MissionDescription(20, RewardType.Coins),
-    };
+## Obtaining the SDK
 
-    MonetizrManager.Initialize(string apiKey, List<MissionDescription> missions, Action<bool> onRequestComplete, Action<bool> soundSwitch, UserDefinedEvent userEvent = null);
 
-You can define **userEvent** delegate to track impressions and user behavior inside the Monetizr SDK. The **userEvent** has 3 arguments:
+First, get the latest Monetizr SDK release at our GitHub Releases page.
 
-**campaignId** is always an active campaign in which the event has been triggered; it usually looks like this "e4585d08-76ea-4dce-ab3c-4a6f6472b8da"
+Now, you have 3 options to import it into your Unity project:
 
-**placement** is a placement id; in the current version, there are possible ids such as:
+* Locally clone the SDK repository, then head to the **Package Manager -> Plus Icon -> Add package from disk**, and finally find the cloned SDK’s folder;
+* Download the SDK and copy the _/Assets/MonetizrCampaigns_ folder into your project’s Assets folder;
+* Create a symlink to the _/Assets/MonetizrCampaigns_ to your project’s Assets folder:
 
-* TinyTeaser - tiny teaser/mini banner on the main screen
-* Html5VideoScreen - video screen
-* NotificationScreen - notification screen, that is usually shown when OnMainMenuShow(true) called
-* EmailEnterScreen - enter email screen
-* CongratsScreen - congrats screen after any completed mission (video, minigame, etc)
-* MiniGameScreen - minigame
-* SurveyScreen - survey
-* HtmlPageScreen - for html page views (rarely used; mainly for terms and conditions screens)
-* RewardsCenterScreen - for main reward center
+On Mac, using ln command in the console:
 
-**eventType** argument basically shows what kind of event it is - just an impression or tapping on Ok or Skip button.
+```
+ln -s [full path to CampaignsSDK]/The-Monetizr-Campaigns-Unity-SDK/Assets/MonetizrCampaigns[full path to your project]/Assets/MonetizrCampaigns
+```
 
-For example, you want to fire events on any kind of impressions and also on TinyTeaser:
+On Windows, using mklink command:
 
-    private void userEvent(string campaignId, string placement, MonetizrManager.EventType eventType)
-    {
-        if (eventType == MonetizrManager.EventType.Impression)
+```
+mklink /D [full path to your project]\Assets\MonetizrCampaigns [full path to CampaignsSDK]\The-Monetizr-Campaigns-Unity-SDK\Assets\MonetizrCampaigns
+```
+
+***
+
+
+## Integrating the SDK
+
+
+The very first thing to do after the SDK has been imported is to provide the project’s credentials in the Settings Menu by navigating to P**roject Settings -> Monetizr** and filling the Bundle ID and API Key fields according to each supported platform.
+
+Now, you are ready to navigate to the Sample Scene, provided in **The-Monetizr-Campaigns-Unity-SDK/Assets/Sample/Scenes**. The Sample Scene contains the Sponsored Missions Manager, which serves as the sample integration script of the SDK.
+
+Before actually calling the SDK’s initialization, we must setup a few additional methods, in the following order:
+
+* Getting and setting the Advertising ID: the SponsoredMissionsManager comes with a  function to get the user’s Advertising ID - once that’s done, it’s just a matter of calling the setup function on MonetizrManager;
+
+```
+GetAdvertisingId(out var advertisingID, out var limitAdvertising);
+MonetizrManager.SetAdvertisingIds(advertisingID, limitAdvertising);
+```
+
+* Setting at least one Game Reward: the setup required for a GameReward consists of a RewardType for its identification, a Sprite for its icon, a string for its name and both a “Getter” and an “Adder” functions;
+
+```
+//define reward type, name, getter and adder for reward
+MonetizrManager.SetGameCoinAsset(RewardType.Reward1, defaultRewardIcon, "Coins", () =>
+{
+    //return current amount of coins
+    return 0;// GameController.I.GetCoinsTotal();
+},
+        (ulong reward) =>
         {
-            fireAnyImpressionEvent();
+            //add coins
+            //GameController.I.AddCoinsTotal(reward);
+        }, 10000);
+```
 
-            switch (placement)
-            {
-                case "TinyTeaser": fireTinyTeaserEvent(); break;
-                default: break;
-            }
-         }
+* Setting a position for the Teaser: it anchors the Teaser in the defined position;
+
+```
+MonetizrManager.SetTeaserPosition(New_MobileUtils.IsInLandscapeMode() ? new Vector2(700, 300) : new Vector2(-230, -765));
+```
+
+* Finally, you are ready to call the Initialize method and see the SDK in action:
+
+```
+//initialize SDK
+MonetizrManager.Initialize(null, () =>
+{
+    if (MonetizrManager.IsActiveAndEnabled())
+    {
+        //we can show teaser manually, but better to use TeaserHelper script
+        //see DummyMainUI object in SampleScene
+        dummyUI.SetActive(true);
+
+        //MonetizrManager.ShowTeaser();
+        //Do something
     }
-
-## Additional setup
-
-After initialization it makes sense to setup teaser screen position on the screen with **MonetizrManager.SetTeaserPosition**. But if teaser position defined from server side - calling **SetTeaserPosition** will not change actual position.
+}, (bool soundOn) => { }, null);
+```
 
 
-    MonetizrManager.SetTeaserPosition(new Vector2(-230, -765));
+## Manual Visibility
 
-Connect in-game coins with Monetizr SDK by calling MonetizrManager.SetGameCoinAsset:
 
-    MonetizrManager.SetGameCoinAsset(RewardType.Coins,defaultRewardIcon, "Coins", () =>
-    {
-            //should be defined by developer
-	    return GameController.I.GetCoinsTotal();
-    },
-    (int reward) =>
-    {
-         //should be defined by developer
-	  GameController.I.AddCoinsTotal(reward);
-    });
-
-## Main menu banner visibility
 Preferable and easiest way how to change banner visibility is to add **TeaserHelper** script on Main Menu UI (or other UI element that will be visible among with the banner) object root and functions mentioned above will be called automatically.
 
-Otherwise use the following methods to show and hide menu banner manually. Banner should be visible in the main menu and should be hidden when other in-game popup appears, e.g. Options, Shop, etc. Also, it should hidden during the game play.
+Otherwise use the following methods to show and hide menu banner manually. Banner should be visible in the main menu and should be hidden when other in-game popup appears, e.g. Options, Shop, etc. Also, it should be hidden during the game play.
 
-If you want to hide notifications - duplicate **TeaserHelper** script and call **OnMainMenuShow** method with false parameter
+* If you want to hide notifications - duplicate **TeaserHelper** script and call **OnMainMenuShow** method with false parameter:
+
+```
+MonetizrManager.OnMainMenuShow(bool showNotifications = true);
+MonetizrManager.OnMainMenuHide();
+```
+
+* If you would like show active campaign notification manually feel free to call the following method:
+
+```
+public static void ShowCampaignNotificationAndEngage(OnComplete onComplete = null)
+```
+
+if there's no campaigns either player closed notification or if player do not complete task OnComplete will be called with parameter **OnCompleteStatus.Skipped**, otherwise OnComplete called with parameter **OnCompleteStatus.Completed**.
 
 
-    MonetizrManager.OnMainMenuShow(bool showNotifications = true);
+## Engaged User Action
 
-    MonetizrManager.OnMainMenuHide();
 
-## Show campaign notifications manually
-If you would like show active campaign notification manually feel free to call the following method:
-
-    public static void ShowCampaignNotificationAndEngage(OnComplete onComplete = null)
-
-if there's no campaigns either player closed notification or if player do not complete task OnComplete will be called with parameter OnCompleteStatus.Skipped, otherwise OnComplete called with parameter OnCompleteStatus.Completed
-
-## Adding engaged user action
 The following method helps to show Monetizr offer instead of RV ads. Complete status is basically the same, as in the ShowCampaignNotificationAndEngage method. Also, it's possible to remotely config amount of times per session we're showing campaign offer.
-
 
     public static void EngagedUserAction(OnComplete onComplete)
   
@@ -162,13 +157,26 @@ Here's the sample how to show notifications instead of ad videos:
       }
     });
 
-## Problems
-* If teaser isn't clickable - check if you have EventSystem in your scene
-* If teaser doesn't show up - for testing purposes you can clean local data with Monetizr/Clear local data in the top menu
-* If cleaning local data doesn't help, please request Monetizr team to clean server claim data
-* Duplicate classes issue between androidx.browser:browser:1.2.0 and 1.4.0.
+
+## Common Issues
+
+
+**1. Using custom gradle templates on Android**
+
+If you are utilizing the Custom Main Gradle Template on Unity and encounter a java.lang.NoClassDefFoundError exception when attempting to start a video or access the terms and conditions page from our reward center, please ensure that the following lines are included within the dependencies object:
+
+    implementation(name: 'omsdk-android-1.4.0-release', ext:'aar')
+    implementation(name: 'UniWebView', ext:'aar')
+
+**2. Duplicate classes issue between androidx.browser:browser:1.2.0 and 1.4.0**
 
 If you are experiencing duplicate classes issue, please follow these steps to fix it:
-* Go to Assets/MonetizrCampaign/Scripts/UniWebView5/UniWebView/Editor/UniWebViewPostBuildProcessor.cs
-* Modify the versions at line 55 and 58 to match the version already present in the project.
-* In MonetizrDependencies.xml, also modify the versions accordingly.
+
+* * Go to _Assets/MonetizrCampaign/Scripts/UniWebView5/UniWebView/Editor/UniWebViewPostBuildProcessor.cs_
+* * Modify the versions at line 55 and 58 to match the version already present in the project.
+* * In _MonetizrDependencies.xml_, also modify the versions accordingly.
+
+
+**3. If the Teaser isn't clickable, please check if you have EventSystem in your scene;**
+
+**4. If the Teaser doesn't show up, for testing purposes, you can clean local data with **Monetizr/Clear local data** in the top menu. If cleaning local data doesn't help, please request Monetizr team to clean server claim data;**
