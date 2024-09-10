@@ -45,6 +45,8 @@ mklink /D [full path to your project]\Assets\MonetizrCampaigns [full path to Cam
 
 The very first thing to do after the SDK has been imported is to provide the project’s credentials in the Settings Menu by navigating to P**roject Settings -> Monetizr** and filling the Bundle ID and API Key fields according to each supported platform.
 
+![MonetizrSettingsMenu](https://github.com/user-attachments/assets/ab5cef01-f016-4836-a0a0-8c87ba75f4a6)
+
 Now, you are ready to navigate to the Sample Scene, provided in **The-Monetizr-Campaigns-Unity-SDK/Assets/Sample/Scenes**. The Sample Scene contains the Sponsored Missions Manager, which serves as the sample integration script of the SDK.
 
 Before actually calling the SDK’s initialization, we must setup a few additional methods, in the following order:
@@ -82,7 +84,7 @@ MonetizrManager.SetTeaserPosition(New_MobileUtils.IsInLandscapeMode() ? new Vect
 
 ```
 //initialize SDK
-MonetizrManager.Initialize(null, () =>
+MonetizrManager.Initialize(() =>
 {
     if (MonetizrManager.IsActiveAndEnabled())
     {
@@ -95,6 +97,25 @@ MonetizrManager.Initialize(null, () =>
     }
 }, (bool soundOn) => { }, null);
 ```
+
+## Additional Settings
+
+
+* "Should Unity Use Android Settings" (Monetizr Settings Menu)
+
+Set this option to true if you desire the Unity Editor to use the SDK's Android Bundle ID and API key during Play Mode.
+
+* "Should Bundle ID Be Application Identifier" (Monetizr Settings Menu)
+
+Set this option to true if you desire the SDK's Bundle ID to be the same as the application's identifier.
+
+* MonetizrLog.isEnabled
+
+Before initializing the SDK, set this variable to true if you desire the SDK to log all of it's steps in runtime. This is specially useful if you are encountering problems during the integration and require the SDK team for assistance.
+
+* MonetizrManager.shouldAutoReconect
+
+Before initializing the SDK, set this variable to true if you desire the SDK to try auto-reconnecting if it goes offline. If your application requires additional logic in this scenario, you may wish to implement your own custom solution around the initialization method.
 
 
 ## Manual Visibility
