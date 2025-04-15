@@ -58,6 +58,12 @@ GetAdvertisingId(out var advertisingID, out var limitAdvertising);
 MonetizrManager.SetAdvertisingIds(advertisingID, limitAdvertising);
 ```
 
+* Setting the User Consent data: set the related variables for request handling (coppa, gdpr, us_privacy, uoo, consent). If not manually set, these will have default values (coppa = false, gdpr = false, us_privacy = false, uoo = true, consent = "");
+
+```
+MonetizrManager.SetUserConsent(coppa, gdpr, us_privacy, uoo, consent);
+```
+
 * Setting at least one Game Reward: the setup required for a GameReward consists of a RewardType for its identification, a Sprite for its icon, a string for its name and both a “Getter” and an “Adder” functions;
 
 ```
